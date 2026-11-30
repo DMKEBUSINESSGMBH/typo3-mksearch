@@ -43,17 +43,26 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->phpVersion(PhpVersion::PHP_81);
 
-    $rectorConfig->sets([
+    $sets = [
         LevelSetList::UP_TO_PHP_84,
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
         SetList::DEAD_CODE,
         SetList::PRIVATIZATION,
         SetList::TYPE_DECLARATION,
-        SetList::EARLY_RETURN,
-        SetList::INSTANCEOF,
-        Typo3LevelSetList::UP_TO_TYPO3_13,
-    ]);
+    ];
+
+    // Rector 2.9 merged these sets into the other sets above.
+    if (defined(SetList::class.'::EARLY_RETURN')) {
+        $sets[] = SetList::EARLY_RETURN;
+    }
+
+    if (defined(SetList::class.'::INSTANCEOF')) {
+        $sets[] = SetList::INSTANCEOF;
+    }
+
+    $sets[] = Typo3LevelSetList::UP_TO_TYPO3_13;
+    $rectorConfig->sets($sets);
 
     $rectorConfig->rule(InlineConstructorDefaultToPropertyRector::class);
     $rectorConfig->ruleWithConfiguration(
