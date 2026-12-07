@@ -96,6 +96,7 @@ return static function (RectorConfig $rectorConfig): void {
         // if ::class is used
         Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
             '/ext_localconf.php',
+            __DIR__.'/scheduler/class.tx_mksearch_scheduler_IndexTaskAddFieldProvider.php',
         ],
 
         // We check for a class name that does not exist in TYPO3 12.4
