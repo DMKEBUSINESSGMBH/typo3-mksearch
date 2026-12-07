@@ -57,7 +57,6 @@
         "phpstan/extension-installer": "^1.1 || ^2.0",
         "phpstan/phpstan": "^1.1 || ^2.0",
         "saschaegerer/phpstan-typo3": "^1.0 || ^2.0",
-        "rector/rector": "<2.9",
         "ssch/typo3-rector": "^2.8 | ^3.1",
         "typo3/cms-seo": "^12.4 || ^13.4"
     },
