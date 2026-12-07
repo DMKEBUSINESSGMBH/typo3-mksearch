@@ -58,10 +58,10 @@ class tx_mksearch_scheduler_IndexTaskAddFieldProvider implements TYPO3\CMS\Sched
         // Initialize extra field value
         if (!array_key_exists(FIELD_ITEMS, $taskInfo) || empty($taskInfo[FIELD_ITEMS])) {
             $addAction = Sys25\RnBase\Utility\TYPO3::isTYPO130OrHigher()
-                ? constant('\\TYPO3\\CMS\\Scheduler\\SchedulerManagementAction::ADD')
+                ? constant(TYPO3\CMS\Scheduler\SchedulerManagementAction::class.'::ADD')
                 : 'add';
             $editAction = Sys25\RnBase\Utility\TYPO3::isTYPO130OrHigher()
-                ? constant('\\TYPO3\\CMS\\Scheduler\\SchedulerManagementAction::EDIT')
+                ? constant(TYPO3\CMS\Scheduler\SchedulerManagementAction::class.'::EDIT')
                 : 'edit';
             if ($addAction == $action) {
                 // New task

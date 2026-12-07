@@ -25,7 +25,9 @@
  * This copyright notice MUST APPEAR in all copies of the script!
  */
 
-defined('TYPO3') || exit('Access denied.');
+if (!defined('TYPO3')) {
+    exit('Access denied.');
+}
 
 $rulesForFrontend = [
     'mksearch' => [
